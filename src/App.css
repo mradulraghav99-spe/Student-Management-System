@@ -1,0 +1,22 @@
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 30px;
+}
+
+nav {
+  padding: 12px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #ccc;
+}
+
+nav a {
+  margin: 8px;
+  text-decoration: none;
+  color: blue;
+}
+
+input {
+  margin: 6px;
+  padding: 8px;
+}
