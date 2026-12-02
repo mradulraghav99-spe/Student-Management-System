@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import "./App.css";
 
@@ -7,24 +7,103 @@ function Home() {
 }
 
 function Register() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+
+  function handleRegister(e) {
+    e.preventDefault();
+
+    if (!name || !email || !password) {
+      setMessage("Please fill all the fields!");
+      return;
+    }
+
+    setMessage("Registration successful! Welcome " + name);
+
+    setName("");
+    setEmail("");
+    setPassword("");
+  }
+
   return (
     <div>
       <h2>Student Registration</h2>
-      <input placeholder="Name" /><br />
-      <input placeholder="Email" /><br />
-      <input placeholder="Password" type="password" /><br />
-      <button>Register</button>
+
+      <form onSubmit={handleRegister}>
+        <input
+          placeholder="Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <br />
+
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <br />
+
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <br />
+
+        <button type="submit">Register</button>
+      </form>
+
+      <p>{message}</p>
     </div>
   );
 }
 
 function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+
+  function handleLogin(e) {
+    e.preventDefault();
+
+    if (!email || !password) {
+      setMessage("Please enter email and password!");
+      return;
+    }
+
+    setMessage("Login button clicked successfully!");
+  }
+
   return (
     <div>
       <h2>Login</h2>
-      <input placeholder="Email" /><br />
-      <input placeholder="Password" type="password" /><br />
-      <button>Login</button>
+
+      <form onSubmit={handleLogin}>
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <br />
+
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <br />
+
+        <button type="submit">Login</button>
+      </form>
+
+      <p>{message}</p>
     </div>
   );
 }
@@ -37,7 +116,7 @@ function About() {
   return <h2>This application manages student information.</h2>;
 }
 
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
       <nav>
@@ -58,5 +137,3 @@ function App() {
     </BrowserRouter>
   );
 }
-
-export default App;
